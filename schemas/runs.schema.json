@@ -28,7 +28,8 @@
     "layout": {
       "enum": [
         "single",
-        "paired"
+        "paired",
+        "paired_archive"
       ]
     },
     "read_1_url": {

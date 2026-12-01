@@ -1,17 +1,35 @@
 schema_version: "1.0"
 dataset_id: hmp1
 status: draft
-title: "HMP subset processed by the Spakowicz Lab — scope to confirm"
-source_phase: unknown
-source_accessions: []
-source_urls: []
-source_citations: []
-source_terms_url: unknown
-metadata_retrieved_at: unknown
-assay: unknown
-inclusion_criteria: []
-exclusion_criteria: []
+title: "HMP-A shotgun samples in the exotic-002 multi-site release"
+source_phase: "HMP Core Microbiome Sampling Protocol A (HMP-A); metagenomic WGS production phase"
+source_accessions:
+  - PRJNA48479
+  - SRP002163
+  - phs000228
+source_urls:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA48479
+  - https://www.hmpdacc.org/
+source_citations:
+  - "The Human Microbiome Project Consortium. Structure, function and diversity of the healthy human microbiome. Nature 486, 207-214 (2012). https://doi.org/10.1038/nature11234"
+source_terms_url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA48479
+metadata_retrieved_at: "2026-12-01"
+assay: shotgun metagenomic WGS
+inclusion_criteria:
+  - "2146 SRS accessions present in releases/hmp1/exotic-002/qc_all_samples.tsv"
+  - "Public WGS runs from BioProject PRJNA48479 for those accessions"
+exclusion_criteria:
+  - "Amplicon runs are not listed in runs.tsv"
+  - "WGS runs from other BioProjects that mention these SRS accessions are named in other_wgs_bioprojects and are not rows in runs.tsv"
 samples_file: samples.tsv
 runs_file: runs.tsv
 metadata_mapping_file: metadata_mapping.tsv
-notes: "Confirm HMP phase, assay, body sites, and selected runs before publication."
+notes: >-
+  Sample and run tables were retrieved from NCBI SRA and BioSample on 2026-12-01
+  by scripts/retrieve_hmp1_metadata.py. subject_id is the public submitted subject id.
+  Visit and collection time were absent from those BioSample records.
+  The cluster all_SRR.list used by hmp_1939_pipeline_scripts was not deposited, so
+  runs.tsv is the public PRJNA48479 WGS set rather than a confirmed copy of the
+  1,939-task list. KrakenUniq, Bracken, and database checksums remain unknown in
+  profiles/exotic-002.yaml. The gut files under releases/hmp1/exotic-001 are a
+  different run. Clinical fields from dbGaP phs000228 are not included.

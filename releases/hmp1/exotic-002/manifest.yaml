@@ -1,0 +1,58 @@
+schema_version: "1.0"
+release_id: hmp1-exotic-002-r001
+dataset_id: hmp1
+profile_id: exotic-002
+status: draft
+source_commit: unknown
+created_at: unknown
+input_manifest_sha256: unknown
+profile_sha256: unknown
+sample_status: [] # Per-sample outcomes are in qc_all_samples.tsv; not duplicated here.
+qc_summary:
+  samples_in_qc_table: 2146
+  passed_samples: 2135
+  excluded_samples: 11
+  species_rows: 9937
+  matrix_samples: 2135
+  pass_rule: "Bracken species table present and total_reads >= 10000"
+  observed_exclusion_reason: no_bracken_output
+outputs: [] # Files are in this directory. Remote URLs are not assigned.
+local_outputs:
+  - product: qc_all_samples
+    path: qc_all_samples.tsv
+    size_bytes: 179150
+    sha256: a31c08160b1e69c88d06bb19176736f3c076bb85e2a479e672c54c4b71f939ab
+    format: tsv
+    units: read and species counts per SRS sample
+  - product: qc_excluded_samples
+    path: qc_excluded_samples.tsv
+    size_bytes: 915
+    sha256: 02ad175f2853e8b490d7fffcd2212bb66bd1687ad7615d6bcc3947001839b1a2
+    format: tsv
+    units: read and species counts per excluded SRS sample
+  - product: qc_site_summary
+    path: qc_site_summary.tsv
+    size_bytes: 709
+    sha256: 7435c17a25d1168983966d62fcf735b7e6942e85b4d2699598c174fe0c81fcf7
+    format: tsv
+    units: sample counts and median Bracken species reads by body site
+  - product: bracken_species_counts
+    path: bracken_species_counts.tsv
+    size_bytes: 49379545
+    sha256: 065d8ed1c592e7da17f70313ebc5b5e6b510f6f36556cb38c7835d8f617e8839
+    format: tsv
+    units: Bracken new_est_reads
+  - product: bracken_species_relabund
+    path: bracken_species_relabund.tsv
+    size_bytes: 97701435
+    sha256: 292a2f6f6fdb423801c20aa0fe12d9f48f8ce63d479084a67932b95414c897d5
+    format: tsv
+    units: fraction of the sample sum of Bracken species reads
+citations: []
+notes: >-
+  Draft products of workflows/process/exotic/hmp_1939_pipeline_scripts,
+  from cluster directory
+  /fs/scratch/PAS1695/projects/oromic/shotgun/HMP_exotic_krakenuniq_20261129.
+  The scripts array 1939 tasks; qc_all_samples.tsv has 2146 samples.
+  Sample identity is in datasets/hmp1/samples.tsv and public PRJNA48479 runs are in datasets/hmp1/runs.tsv.
+  Checksums below were computed when these files were added to the repository.

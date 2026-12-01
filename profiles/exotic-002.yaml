@@ -1,0 +1,60 @@
+schema_version: "1.0"
+profile_id: exotic-002
+status: draft
+pipeline:
+  name: exotic
+  repository: https://github.com/spakowiczlab/exotic
+  revision: unknown
+  reported_version: unknown
+software:
+  - name: sratoolkit
+    version: "3.0.2"
+    environment: module
+  - name: fasterq-dump
+    version: unknown
+    environment: conda env sra341
+  - name: fastqc
+    version: "0.12.1"
+    environment: module
+  - name: trimmomatic
+    version: "0.38"
+    environment: module
+  - name: bowtie2
+    version: "2.5.1"
+    environment: module
+  - name: samtools
+    version: "1.21"
+    environment: module
+  - name: krakenuniq
+    version: unknown
+    environment: conda env krakenuniq_env
+  - name: bracken
+    version: unknown
+    environment: conda env krakenuniq_env
+reference_databases:
+  - name: krakenuniq_exotic
+    release: unknown
+    source_url: unknown
+    sha256: unknown
+    path: /fs/ess/PAS1695/globus/exorien_dbs/krakenuniq_exotic
+  - name: GRCh38p14
+    release: unknown
+    source_url: unknown
+    sha256: unknown
+    path: /fs/ess/PAS1695/db/bowtie2_human_GRCh38p14/GRCh38p14
+parameters:
+  trimmomatic: "phred33, MINLEN:50, ILLUMINACLIP TruSeq3 adapters 2:30:10 when an adapter file is used"
+  bracken_read_length: 100
+  bracken_level: S
+  krakenuniq_output: off
+  qc_min_total_reads: 10000
+preprocessing:
+  quality_filtering: "Trimmomatic 0.38 as recorded in 02_preprocess_trim_srr.slurm"
+  host_filtering: "bowtie2 --very-sensitive; samtools retains unmapped reads (-f 4 -F 0x900)"
+  host_reference: /fs/ess/PAS1695/db/bowtie2_human_GRCh38p14/GRCh38p14
+  multiple_run_handling: "Trim each SRR, then concatenate runs that belong to one SRS"
+exports:
+  feature_identifiers: "Bracken taxonomy_id and species_name"
+  units: "Bracken new_est_reads, and that count divided by the sample sum of species counts"
+  filtering: "Keep samples with a Bracken species table and total_reads >= 10000. Host taxonomy ids are not dropped from the matrix."
+notes: "Recovered from workflows/process/exotic/hmp_1939_pipeline_scripts. Unknown values were not in those scripts. KrakenUniq, Bracken, and both database checksums are still unknown, so these matrices are not interchangeable with exotic-001 or with a later exotic rerun. This profile is not the gut run recorded under exotic-001."

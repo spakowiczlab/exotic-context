@@ -1,1 +1,43 @@
 source_field	standard_field	transformation	units	missing_values	notes
+SRS sample accession in qc_all_samples.tsv sample	sample_id	copied	SRA sample accession	none	Same identifier as the species-matrix column
+SRS sample accession	source_sample_id	copied	SRA sample accession	none	Original accession is retained unchanged
+BioSample submitted subject id	subject_id	copied from the public BioSample	HMP submitted subject identifier	unknown	Links samples from one person across body sites. This is not the dbGaP subject id.
+BioSample gap_subject_id	gap_subject_id	copied	dbGaP subject identifier	unknown	Present so the public subject id is not confused with the dbGaP id
+BioSample isolation_source	body_site	copied	body site as submitted	unknown	HMP label from BioSample, retrieved 2026-12-01
+qc_all_samples.tsv site	pipeline_site	copied	pipeline body-site label	none	Label used by hmp_1939_pipeline_scripts. See site rows below.
+collection time	collection_time	not present in the retrieved BioSample attributes	ISO 8601 timestamp	unknown	No collection timestamp was available
+visit	visit	not present in the retrieved BioSample attributes	study visit	unknown	Visit was not invented from the sample number
+BioSample study design	study_group	copied	study design	unknown	
+BioSample host_sex	host_sex	copied	sex	unknown	
+BioSample accession	biosample_id	copied from the WGS run selected for that sample	BioSample accession	unknown	
+BioSample submitted sample id	submitted_sample_id	copied	repository sample id	unknown	
+SRA BioProject PRJNA48479	bioprojects	HMP metagenomic WGS production phase	BioProject accession	unknown	Runs from this project are the rows in runs.tsv
+Other SRA BioProjects returned with the same SRS accession	other_wgs_bioprojects	accessions other than PRJNA48479, joined with semicolons	BioProject accession	unknown	Not written to runs.tsv. These are not confirmed pipeline inputs.
+qc_all_samples.tsv qc_pass	qc_pass	copied	True or False	none	True samples are the species-matrix columns
+qc_all_samples.tsv exclude_reason	exclude_reason	copied; blank becomes unknown	pipeline exclusion code	unknown	
+qc_pass	matrix_column	yes when qc_pass is True, otherwise no	presence in the species matrix	none	Matrix columns follow samples.tsv order among yes rows
+qc_all_samples.tsv total_reads	total_reads	copied	reads	none	
+qc_all_samples.tsv bracken_species_reads	bracken_species_reads	copied	Bracken species reads	none	
+qc_all_samples.tsv n_species	n_species	copied	species count	none	
+SRA Run	run_id	copied	SRA run accession	none	WGS runs only. Amplicon runs are omitted.
+SRA Run	source_run_id	copied	SRA run accession	none	
+SRA LibraryLayout	layout	PAIRED becomes paired_archive; SINGLE becomes single	file structure	none	paired_archive: both mates are in the one URL in read_1_url
+SRA download_path	read_1_url	copied when present	URL of the SRA archive	unknown	SHA-256 was not in the run table; both checksum columns are unknown
+read 2	read_2_url	set to unknown	none	unknown	No separate read-2 file is published for these archives
+G_DNA_Attached_Keratinized_gingiva	body_site	observed with BioSample isolation_source G_DNA_Attached/Keratinized gingiva	body site	none	17 samples
+G_DNA_Hard_palate	body_site	observed with BioSample isolation_source G_DNA_Hard palate	body site	none	1 samples
+G_DNA_Palatine_Tonsils	body_site	observed with BioSample isolation_source G_DNA_Palatine Tonsils	body site	none	25 samples
+G_DNA_R_Antecubital_fossa	body_site	observed with BioSample isolation_source G_DNA_R_Antecubital fossa	body site	none	1 samples
+G_DNA_Saliva	body_site	observed with BioSample isolation_source G_DNA_Saliva	body site	none	8 samples
+G_DNA_Subgingival_plaque	body_site	observed with BioSample isolation_source G_DNA_Subgingival plaque	body site	none	24 samples
+G_DNA_Throat	body_site	observed with BioSample isolation_source G_DNA_Throat	body site	none	18 samples
+anterior_nares	body_site	observed with BioSample isolation_source G_DNA_Anterior nares	body site	none	238 samples
+buccal	body_site	observed with BioSample isolation_source G_DNA_Buccal mucosa	body site	none	336 samples
+retroauricular	body_site	observed with BioSample isolation_source G_DNA_L_Retroauricular crease	body site	none	27 samples
+retroauricular	body_site	observed with BioSample isolation_source G_DNA_R_Retroauricular crease	body site	none	34 samples
+stool	body_site	observed with BioSample isolation_source G_DNA_Stool	body site	none	470 samples
+supragingival_plaque	body_site	observed with BioSample isolation_source G_DNA_Supragingival plaque	body site	none	356 samples
+tongue_dorsum	body_site	observed with BioSample isolation_source G_DNA_Tongue dorsum	body site	none	384 samples
+vagina	body_site	observed with BioSample isolation_source G_DNA_Mid vagina	body site	none	14 samples
+vagina	body_site	observed with BioSample isolation_source G_DNA_Posterior fornix	body site	none	181 samples
+vagina	body_site	observed with BioSample isolation_source G_DNA_Vaginal introitus	body site	none	12 samples

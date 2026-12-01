@@ -1,0 +1,12 @@
+column_id	site	sample	total_reads	unclassified_reads	kraken_classified_reads	bracken_exists	bracken_species_reads	n_species	qc_pass	exclude_reason
+SRS024510	anterior_nares	SRS024510	2	2	0	False	0	0	False	no_bracken_output
+SRS055159	buccal	SRS055159	40	32	8	False	0	0	False	no_bracken_output
+SRS013216	stool	SRS013216	0	0	0	False	0	0	False	no_bracken_output
+SRS016990	stool	SRS016990	0	0	0	False	0	0	False	no_bracken_output
+SRS017318	stool	SRS017318	1	1	0	False	0	0	False	no_bracken_output
+SRS022093	stool	SRS022093	0	0	0	False	0	0	False	no_bracken_output
+SRS042337	stool	SRS042337	1	1	0	False	0	0	False	no_bracken_output
+SRS045000	stool	SRS045000	0	0	0	False	0	0	False	no_bracken_output
+SRS077910	stool	SRS077910	1	0	1	False	0	0	False	no_bracken_output
+SRS058004	tongue_dorsum	SRS058004	13	13	0	False	0	0	False	no_bracken_output
+SRS078182	tongue_dorsum	SRS078182	0	0	0	False	0	0	False	no_bracken_output

@@ -1,6 +1,6 @@
 # Using releases
 
-Choose a dataset and processing profile, then find a published release manifest under `releases/<dataset>/<profile>/`. Draft manifests are placeholders. A release should link sample metadata, feature tables, feature annotations, per-sample QC, processing status, and provenance. Each external file needs a retrievable URL, byte size, SHA-256 checksum, format, and units where relevant.
+Choose a dataset and processing profile, then find a release manifest under `releases/<dataset>/<profile>/`. The multi-site HMP draft is used through [`datasets/hmp1/`](../datasets/hmp1/) and the steps in the [repository README](../README.md#using-the-multi-site-hmp-tables). Other draft manifests are placeholders. A release should link sample metadata, feature tables, feature annotations, per-sample QC, processing status, and provenance. Each external file needs a retrievable URL, byte size, SHA-256 checksum, format, and units where relevant.
 
 Before combining datasets, check profile identity, assay, body site, study design, repeated subjects, QC, feature identifiers, table orientation, and units. Computational harmonization does not remove study-level technical or biological differences. Filter by documented criteria and retain excluded/failed sample records.
 

@@ -29,14 +29,14 @@ def validate(directory):
     for row in runs:
         if row["sample_id"] not in ids:
             raise ValueError(f"{directory}: run references an absent sample")
-        if row["layout"] not in {"single", "paired"}:
-            raise ValueError(f"{directory}: layout must be single or paired")
+        if row["layout"] not in {"single", "paired", "paired_archive"}:
+            raise ValueError(f"{directory}: layout must be single, paired, or paired_archive")
         for key in ["read_1_sha256", "read_2_sha256"]:
             value = row[key]
             if value != "unknown" and (len(value) != 64 or any(c not in "0123456789abcdefABCDEF" for c in value)):
                 raise ValueError(f"{directory}: invalid SHA-256")
-        if row["layout"] == "single" and any(row[k] != "unknown" for k in ["read_2_url", "read_2_sha256"]):
-            raise ValueError(f"{directory}: single-end run has read-2 values")
+        if row["layout"] in {"single", "paired_archive"} and any(row[k] != "unknown" for k in ["read_2_url", "read_2_sha256"]):
+            raise ValueError(f"{directory}: {row['layout']} run has read-2 values")
         if row["layout"] == "paired" and row["read_2_url"] == "unknown":
             raise ValueError(f"{directory}: paired run lacks a read-2 URL")
     print(f"OK {directory.relative_to(ROOT)}: {len(samples)} samples, {len(runs)} runs")

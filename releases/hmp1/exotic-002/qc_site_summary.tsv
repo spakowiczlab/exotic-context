@@ -1,0 +1,16 @@
+site	total_samples	passed_samples	excluded_samples	pass_rate_pct	median_bracken_reads_passed
+G_DNA_Attached_Keratinized_gingiva	17	17	0	100.00	17602919
+G_DNA_Hard_palate	1	1	0	100.00	33281514
+G_DNA_Palatine_Tonsils	25	25	0	100.00	3295592
+G_DNA_R_Antecubital_fossa	1	1	0	100.00	6110522
+G_DNA_Saliva	8	8	0	100.00	3084398
+G_DNA_Subgingival_plaque	24	24	0	100.00	9747199
+G_DNA_Throat	18	18	0	100.00	1016611
+anterior_nares	238	237	1	99.58	643694
+buccal	336	335	1	99.70	4328496
+retroauricular	61	61	0	100.00	25890655
+stool	470	463	7	98.51	29278535
+supragingival_plaque	356	356	0	100.00	20841726
+tongue_dorsum	384	382	2	99.48	29414258
+vagina	207	207	0	100.00	970424
+TOTAL	2146	2135	11	99.49	15101709
