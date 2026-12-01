@@ -48,6 +48,12 @@ local_outputs:
     sha256: 292a2f6f6fdb423801c20aa0fe12d9f48f8ce63d479084a67932b95414c897d5
     format: tsv
     units: fraction of the sample sum of Bracken species reads
+  - product: species_prevalence_by_body_site
+    path: species_prevalence_by_body_site.tsv
+    size_bytes: 1228912
+    sha256: 9af28b900ae609426bd9d20f5a57c08278a40bc5947020485f7444e256012083
+    format: tsv
+    units: percent of passing samples at that body site with a count greater than zero
 citations: []
 notes: >-
   Draft products of workflows/process/exotic/hmp_1939_pipeline_scripts,

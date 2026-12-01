@@ -44,7 +44,7 @@ exotic-context/
 │   ├── process/
 │   │   └── exotic/             # Submitted HMP {exotic} code and run snapshots
 │   │       └── hmp_1939_pipeline_scripts/ # Multi-site download-to-matrix scripts
-│   └── export/                 # Reserved for standardized output generation
+│   └── export/                 # Standardized tables, including species prevalence
 ├── releases/                   # Manifests linking each run to its outputs
 │   └── hmp1/
 │       ├── exotic-001/         # Gut draft manifest
@@ -77,6 +77,7 @@ Start with [`datasets/hmp1/samples.tsv`](datasets/hmp1/samples.tsv). Its `sample
 - Rows are species (`taxonomy_id`, `species_name`). Columns are the passing SRS samples.
 - `bracken_species_counts.tsv` holds Bracken `new_est_reads`. `bracken_species_relabund.tsv` divides each count by that sample's sum of species counts. A species missing from a sample is stored as `0`. Unclassified reads are not in the denominator, and host taxonomy ids were not removed after the earlier Bowtie2 step.
 - QC read counts for every SRS, passing or not, are in `qc_all_samples.tsv`. `qc_site_summary.tsv` rolls those up with the pipeline's site labels.
+- [`releases/hmp1/exotic-002/species_prevalence_by_body_site.tsv`](releases/hmp1/exotic-002/species_prevalence_by_body_site.tsv) has one row per species. Each later column is a `body_site`, and the cell is the percent of passing samples at that site with a count greater than zero. The column header includes the denominator, such as `G_DNA_Stool (n=463)`. A count above zero is the same detection rule as a relative abundance above zero, because absent species were stored as zero. Sites with one sample can only be 0 or 100. Rebuild it with [`workflows/export/species_prevalence_by_body_site.R`](workflows/export/species_prevalence_by_body_site.R).
 - Use the matrices for comparisons inside this release. Pool them with the gut files under `releases/hmp1/exotic-001/`, or with a later {exotic} rerun, only after `profiles/exotic-002.yaml` records the KrakenUniq version, the Bracken version, and the database checksums. Those values are still unknown.
 
 **Find the reads in `datasets/hmp1/runs.tsv`.**

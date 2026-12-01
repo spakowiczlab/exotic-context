@@ -13,5 +13,6 @@ The QC table has 2,146 SRS samples, of which 2,135 pass and 11 are excluded. Eve
 | `qc_site_summary.tsv` | Pass counts and median Bracken species reads by body site, plus a total row |
 | `bracken_species_counts.tsv` | Species by taxonomy ID, with one column per passing sample |
 | `bracken_species_relabund.tsv` | Same layout as the count matrix, as fractions of each sample's species-read total |
+| `species_prevalence_by_body_site.tsv` | One row per species. Each body-site column is the percent of passing samples at that site with a count above zero. Rebuilt by [`workflows/export/species_prevalence_by_body_site.R`](../../../workflows/export/species_prevalence_by_body_site.R) |
 
 SHA-256 checksums are in [`manifest.yaml`](manifest.yaml).
